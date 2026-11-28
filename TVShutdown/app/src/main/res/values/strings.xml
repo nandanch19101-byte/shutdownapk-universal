@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Shutdown</string>
+    <string name="accessibility_service_description">Allows TV Shutdown to open the system power menu so you can shut down your TV with one click. This service does not read or interact with any other app content.</string>
+</resources>

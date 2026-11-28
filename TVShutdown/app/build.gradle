@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.tvshutdown.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.tvshutdown.app"
+        minSdk 21          // Android 5.0 Lollipop — covers virtually all Android TVs
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        // Support BOTH 32-bit and 64-bit architectures
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // Build universal APK that includes all ABIs (32-bit + 64-bit)
+    splits {
+        abi {
+            enable false   // single universal APK with all ABIs
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.leanback:leanback:1.0.0'
+}
